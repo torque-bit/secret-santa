@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa · The Gift Draw</title>
+<link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="Secret Santa home"><span class="brand-icon" aria-hidden="true">✳</span> the gift draw<span class="brand-dot">.</span></a><span class="season">A little Christmas magic</span></header>
+<main id="app" aria-live="polite"><p>Loading your Christmas magic…</p></main>
+<footer>Made for a little mystery &amp; a lot of joy. <span>✦</span> Secret Santa</footer>
+<template id="home-template">
+  <section class="hero">
+    <div class="intro"><span class="eyebrow">✦ THE CHRISTMAS GIFT EXCHANGE</span><h1>Good gifts.<br>Great <em>secrets.</em></h1><p class="lead">Gather your favourite people, spin the wheel and discover who you're gifting this Christmas.</p><div class="steps"><span><b>01</b> Create a group</span><span><b>02</b> Share private links</span><span><b>03</b> Spin to reveal</span></div><div class="mini-wheel" aria-hidden="true"><span>✦</span></div></div>
+    <form id="create-form" class="panel"><span class="eyebrow">HOST AN EVENT</span><h2>Let's make it merry.</h2><p class="muted">Add everyone who's joining your gift exchange.</p><label for="title">Event name</label><input id="title" maxlength="80" placeholder="e.g. Family Christmas 2026" required><label for="names">Participants <small id="count">0 people</small></label><textarea id="names" rows="7" placeholder="Shova&#10;Menson&#10;Alex&#10;Sam" required></textarea><p class="hint">One name per line, 2–40 people. Use unique names.</p><button class="primary" type="submit">Create Secret Santa <span>→</span></button><p id="error" role="alert" class="error"></p><p class="fine">🔒 Private links · No duplicate picks · No self-picks</p></form>
+  </section>
+</template>
+<template id="host-template">
+  <section class="dashboard"><div class="pagehead"><div><span class="eyebrow">✦ HOST DASHBOARD</span><h1 id="event-title"></h1><p class="lead">Send each person their own private link. Let the magic begin.</p></div><button class="secondary" id="refresh">↻ Refresh status</button></div><div class="panel host-panel"><div class="progress-head"><div><h2>Guest list</h2><p class="muted" id="progress-text"></p></div><button class="secondary" id="copy-host">Copy host link</button></div><div class="progress-track"><progress id="progress" max="1" value="0"></progress></div><p class="hint">Keep your host link safe. It provides access to every participant's link. Participants should receive only their own link.</p><div id="guest-list"></div><p class="error" id="error" role="alert"></p></div></section>
+</template>
+<template id="player-template">
+  <section class="player"><div class="player-head"><span class="eyebrow" id="event-title"></span><h1>It's your turn, <em id="player-name"></em></h1><p class="lead" id="player-message">Spin the wheel to discover your secret gift recipient.</p></div><div class="player-grid"><div class="wheel-panel panel" id="wheel-panel"><div class="wheel-wrap"><div class="pointer" aria-hidden="true"></div><canvas id="wheel" width="720" height="720" aria-label="Secret Santa wheel of eligible participants"></canvas></div><button id="spin" class="primary spin">✦ Spin the wheel</button><p class="hint" id="wheel-note">One spin. One secret. Make it count.</p><p id="error" class="error" role="alert"></p></div><div class="panel side-panel" id="side"><span class="eyebrow">THE DRAW</span><h2>On the wheel</h2><p class="muted">Names already claimed are removed, and your own name is excluded.</p><div id="candidate-list" class="chips"></div><button class="secondary" id="refresh">↻ Refresh names</button><hr><p class="fine">Your result is private. Please don't share your personal link.</p></div></div><section class="panel result" id="result" hidden><span class="result-icon" aria-hidden="true">🎁</span><span class="eyebrow">YOUR SECRET RECIPIENT IS</span><h2 id="recipient"></h2><p>Time to find them something wonderful. Keep it a secret!</p><p class="fine">Your assignment is saved. Reopen this same link to see it again.</p></section></section>
+</template>
+</body></html>
